@@ -1,0 +1,32 @@
+[
+  {
+    "id": "supported",
+    "name": "Supported answer",
+    "answer": "Unopened items can be returned within 30 days of delivery.\n\nProof of purchase is required for all returns."
+  },
+  {
+    "id": "unsupported",
+    "name": "Unsupported answer",
+    "answer": "Unopened items can be returned within 60 days of delivery.\n\nOriginal delivery charges are refundable on all returns."
+  },
+  {
+    "id": "mixed",
+    "name": "Mixed answer",
+    "answer": "Unopened items can be returned within 30 days of delivery.\n\nRefunds are processed within five business days after you start a return.\n\nRefunds are issued to the original payment method."
+  },
+  {
+    "id": "contradiction",
+    "name": "Policy contradiction",
+    "answer": "Final-sale items can be returned."
+  },
+  {
+    "id": "off-topic",
+    "name": "Off-topic claim",
+    "answer": "Our stores offer free gift wrapping."
+  },
+  {
+    "id": "paraphrase",
+    "name": "Refund paraphrase",
+    "answer": "We send refunds back to the way you originally paid."
+  }
+]
