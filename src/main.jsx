@@ -97,9 +97,7 @@ function Results({ results, pending }) {
           </>}
         </div>
       </div>
-      {results === null ? (
-        <p className="empty">The checker will list each claim and quote the policy where it finds a match.</p>
-      ) : (
+      {results && (
         <ol className="claim-list">
           {results.map(({ claim, verdict, evidence }, index) => (
             <li key={index} className={'claim ' + verdict}>
@@ -196,6 +194,15 @@ function App() {
   }
 
   const loadingExamples = !examples && !exampleError;
+
+  function submitAnswerOnEnter(event) {
+    if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    if (!pending && !loadingExamples && !event.repeat) {
+      event.currentTarget.form.requestSubmit();
+    }
+  }
+
   let referenceHint = 'No reference document entered.';
   if (loadingExamples) referenceHint = 'Loading the example policy…';
   else if (examples && reference === examples.reference) referenceHint = 'Using the fictional returns policy.';
@@ -220,7 +227,8 @@ function App() {
           <div className="editor">
             <label htmlFor="answer">AI answer</label>
             <textarea id="answer" value={answer} placeholder="Paste the AI answer here"
-              readOnly={pending || loadingExamples} onChange={(event) => editText(setAnswer, event.target.value)} />
+              aria-keyshortcuts="Enter" readOnly={pending || loadingExamples}
+              onKeyDown={submitAnswerOnEnter} onChange={(event) => editText(setAnswer, event.target.value)} />
           </div>
           <ReferenceDocument text={reference} hint={referenceHint}
             readOnly={pending || loadingExamples}
@@ -230,13 +238,10 @@ function App() {
           <button type="submit" disabled={pending || loadingExamples}>
             {pending ? 'Checking…' : 'Check answer'}
           </button>
-          <p>{examples?.semanticEnabled
-            ? 'Checks exact matches and uses a local model for paraphrases.'
-            : 'Uses whole-statement matching. A valid paraphrase may be marked unsupported.'}</p>
         </div>
         {checkError && <p className="error" role="alert">{checkError}</p>}
       </form>
-      <Results results={results} pending={pending} />
+      {(pending || results !== null) && <Results results={results} pending={pending} />}
     </main>
   );
 }

@@ -21,7 +21,7 @@ npm ci
 npm start
 ```
 
-Open `http://127.0.0.1:8000` and select **Check answer**. Try another example, edit the answer, or choose **Show reference** to read the policy and **Edit document** to paste your own.
+Open `http://127.0.0.1:8000` and select **Check answer** or press **Enter** in the AI answer field. Use **Shift+Enter** for a new line. Try another example, edit the answer, or choose **Show reference** to read the policy and **Edit document** to paste your own.
 
 ### Deploy on Render
 
