@@ -1,4 +1,4 @@
-"""Serve the React build and the checker API on localhost."""
+"""Serve the React build and the checker API."""
 
 import argparse
 import json
@@ -61,22 +61,26 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_json({"results": check(data["reference"], data["answer"])})
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8000)
-    args = parser.parse_args()
+def serve(host: str, port: int) -> None:
     if not (BUILD / "index.html").is_file():
-        parser.error("Build the frontend first with npm run build, or use npm start.")
+        raise SystemExit("Build the frontend first with npm run build, or use npm start.")
 
     if semantic_available():
         load_local_matcher()
 
-    with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
-        print(f"Open http://127.0.0.1:{server.server_port}", flush=True)
+    with ThreadingHTTPServer((host, port), Handler) as server:
+        print(f"Listening on http://{host}:{server.server_port}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run the demo on localhost.")
+    parser.add_argument("--port", type=int, default=8000)
+    args = parser.parse_args()
+    serve("127.0.0.1", args.port)
 
 
 if __name__ == "__main__":

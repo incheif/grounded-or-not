@@ -23,6 +23,10 @@ npm start
 
 Open `http://127.0.0.1:8000` and select **Check answer**. Try another example, edit the answer, or choose **Show reference** to read the policy and **Edit document** to paste your own.
 
+### Deploy on Render
+
+Create a Node Web Service from this repository. Use `npm ci --include=dev && npm run build` as the build command and `python3 render_server.py` as the start command. Render sets `PORT` for the server. These commands deploy the whole-statement checker.
+
 ### Check your own files and run the tests
 
 ```sh
